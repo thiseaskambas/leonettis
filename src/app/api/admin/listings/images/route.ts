@@ -49,7 +49,8 @@ export async function DELETE(request: NextRequest): Promise<NextResponse> {
   const hasLegacyVideoReference =
     Array.isArray(legacyVideos) &&
     legacyVideos.some(
-      (video): video is string => typeof video === 'string' && video === mediaUrl
+      (video): video is string =>
+        typeof video === 'string' && video === mediaUrl
     );
   const hasMediaReference =
     mediaType === 'image'
@@ -81,10 +82,9 @@ export async function DELETE(request: NextRequest): Promise<NextResponse> {
       { id: listingId },
       { $pull: { videos: { url: mediaUrl } } }
     );
-    await collection.updateOne(
-      { id: listingId },
-      { $pull: { videos: mediaUrl } } as never
-    );
+    await collection.updateOne({ id: listingId }, {
+      $pull: { videos: mediaUrl },
+    } as never);
   }
 
   return NextResponse.json(

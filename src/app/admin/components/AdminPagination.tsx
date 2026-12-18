@@ -3,10 +3,7 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 
-function buildPageHref(
-  searchParams: URLSearchParams,
-  pageNum: number
-): string {
+function buildPageHref(searchParams: URLSearchParams, pageNum: number): string {
   const next = new URLSearchParams(searchParams.toString());
   if (pageNum <= 1) next.delete('page');
   else next.set('page', String(pageNum));

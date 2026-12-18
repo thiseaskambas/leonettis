@@ -65,9 +65,7 @@ describe('POST /api/admin/listings/[id]/images', () => {
     const icoKey = uploadToSevallaMock.mock.calls[1][0] as string;
     const tsMatch = mainKey.match(/(\d+)-image\.webp$/);
     expect(tsMatch).not.toBeNull();
-    expect(mainKey).toBe(
-      `listings/listing-1/images/${tsMatch![1]}-image.webp`
-    );
+    expect(mainKey).toBe(`listings/listing-1/images/${tsMatch![1]}-image.webp`);
     expect(icoKey).toBe(
       `listings/listing-1/images/ico-${tsMatch![1]}-image.webp`
     );

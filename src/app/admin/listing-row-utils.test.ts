@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { getListingCategoryLabel, getListingTitleEn } from './listing-row-utils';
+import {
+  getListingCategoryLabel,
+  getListingTitleEn,
+} from './listing-row-utils';
 
 describe('listing-row-utils', () => {
   it('returns english title when valid', () => {
@@ -15,7 +18,9 @@ describe('listing-row-utils', () => {
 
   it('falls back when english title is missing or blank', () => {
     expect(getListingTitleEn({ title: {} })).toBe('Untitled listing');
-    expect(getListingTitleEn({ title: { en: '   ' } })).toBe('Untitled listing');
+    expect(getListingTitleEn({ title: { en: '   ' } })).toBe(
+      'Untitled listing'
+    );
   });
 
   it('returns joined categories when valid', () => {

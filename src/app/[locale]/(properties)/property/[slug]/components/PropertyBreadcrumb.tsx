@@ -20,20 +20,20 @@ export default function PropertyBreadcrumb({
   return (
     <nav
       aria-label="Breadcrumb"
-      className="hidden items-center gap-1.5 text-sm text-gray-500 dark:text-gray-400 md:flex">
+      className="hidden items-center gap-1.5 text-sm text-gray-500 md:flex dark:text-gray-400">
       <Link
         href="/"
-        className="hover:text-gray-900 dark:hover:text-white transition-colors">
+        className="transition-colors hover:text-gray-900 dark:hover:text-white">
         {translations.home}
       </Link>
       <ChevronRight className="h-3.5 w-3.5 shrink-0" />
       <Link
         href={listingType === 'buy' ? '/buy' : '/rent'}
-        className="hover:text-gray-900 dark:hover:text-white transition-colors">
+        className="transition-colors hover:text-gray-900 dark:hover:text-white">
         {listingType === 'buy' ? translations.forSale : translations.forRent}
       </Link>
       <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-      <span className="max-w-xs truncate text-gray-900 dark:text-white font-medium">
+      <span className="max-w-xs truncate font-medium text-gray-900 dark:text-white">
         {title}
       </span>
     </nav>

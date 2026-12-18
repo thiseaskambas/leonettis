@@ -85,7 +85,10 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   if (!isLocale(body.sourceLocale)) {
-    return NextResponse.json({ error: 'Invalid sourceLocale' }, { status: 400 });
+    return NextResponse.json(
+      { error: 'Invalid sourceLocale' },
+      { status: 400 }
+    );
   }
 
   if (!isTranslationField(body.field)) {

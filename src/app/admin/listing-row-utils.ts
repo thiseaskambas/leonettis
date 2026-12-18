@@ -13,13 +13,16 @@ export function getListingTitleEn(listing: { title?: unknown }): string {
   return trimmed ? trimmed : 'Untitled listing';
 }
 
-export function getListingCategoryLabel(listing: { category?: unknown }): string {
+export function getListingCategoryLabel(listing: {
+  category?: unknown;
+}): string {
   if (!Array.isArray(listing.category)) {
     return 'N/A';
   }
 
   const values = listing.category.filter(
-    (value): value is string => typeof value === 'string' && value.trim().length > 0
+    (value): value is string =>
+      typeof value === 'string' && value.trim().length > 0
   );
 
   if (values.length === 0) {

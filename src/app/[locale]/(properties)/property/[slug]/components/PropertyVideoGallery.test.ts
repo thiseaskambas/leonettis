@@ -1,9 +1,10 @@
-import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement, type ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('swiper/react', () => ({
-  Swiper: ({ children }: { children: ReactNode }) => createElement('div', null, children),
+  Swiper: ({ children }: { children: ReactNode }) =>
+    createElement('div', null, children),
   SwiperSlide: ({ children }: { children: ReactNode }) =>
     createElement('div', null, children),
 }));
@@ -21,7 +22,8 @@ vi.mock('lucide-react', () => ({
 }));
 
 vi.mock('@/app/lib/helpers/media-helpers', () => ({
-  getMediaUrl: (path: string) => `https://media.example.com/${path.replace(/^\//, '')}`,
+  getMediaUrl: (path: string) =>
+    `https://media.example.com/${path.replace(/^\//, '')}`,
 }));
 
 import PropertyVideoGallery from './PropertyVideoGallery';
