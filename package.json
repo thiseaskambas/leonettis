@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:privacy": "node scripts/test-listing-privacy.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1036.0",
@@ -48,6 +49,7 @@
     "eslint-config-next": "16.1.5",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.5",
+    "mongodb-memory-server-core": "^11.2.0",
     "prettier": "^3.8.1",
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4",

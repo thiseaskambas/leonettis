@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 
-import type { LocalizedListing } from '@/app/lib/definitions/listing.types';
+import type { LocalizedPublicListing } from '@/app/lib/definitions/public-listing';
 import { formatPublicAddress } from '@/app/lib/helpers/listing-address-helpers';
 import { getMediaUrl } from '@/app/lib/helpers/media-helpers';
 import { getSiteUrl } from '@/app/lib/helpers/site-url';
@@ -120,7 +120,7 @@ export function resolveMetadataImageUrl(
 }
 
 export function getPropertyPreviewImage(
-  listing: Pick<LocalizedListing, 'images' | 'mainImage' | 'title'>,
+  listing: Pick<LocalizedPublicListing, 'images' | 'mainImage' | 'title'>,
   siteUrl: string
 ): PreviewImage {
   const candidates = [
@@ -155,7 +155,7 @@ export function trimMetadataDescription(
 }
 
 export function buildPropertyDescription(
-  listing: Pick<LocalizedListing, 'address' | 'description' | 'title'>
+  listing: Pick<LocalizedPublicListing, 'address' | 'description' | 'title'>
 ): string {
   const publicAddress = formatPublicAddress(listing.address);
   const fallback = [listing.title, publicAddress].filter(Boolean).join(' - ');

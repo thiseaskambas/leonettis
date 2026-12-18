@@ -1,14 +1,21 @@
 import { Locale } from '@/i18n/routing';
 
 import { getListingsCollection } from '../db/mongodb';
-import { Listing, LocalizedListing } from '../definitions/listing.types';
+import type { Listing } from '../definitions/listing.types';
+import {
+  type LocalizedPublicListing,
+  type PublicListing,
+  publicListingProjection,
+} from '../definitions/public-listing';
 import { buildPublicListingStatusQuery } from './listing-status-helpers';
 
-export async function getListingBySlug(slug: string): Promise<Listing | null> {
+export async function getListingBySlug(
+  slug: string
+): Promise<PublicListing | null> {
   const collection = await getListingsCollection();
-  return await collection.findOne(
+  return collection.findOne<PublicListing>(
     { slug, status: buildPublicListingStatusQuery() },
-    { projection: { _id: 0 } }
+    { projection: publicListingProjection }
   );
 }
 
@@ -18,11 +25,14 @@ export async function getListingById(id: string): Promise<Listing | null> {
 }
 
 export function getLocalizedListing(
-  listing: Listing,
+  listing: PublicListing,
   locale: Locale
-): LocalizedListing {
+): LocalizedPublicListing {
+  // Rebuild the address even if a caller supplies a full admin listing.
+  const { city = '', region, state } = listing.address ?? {};
   return {
     ...listing,
+    address: { city, region, state },
     title: listing.title[locale] ?? listing.title.en,
     description: listing.description?.[locale] ?? listing.description?.en,
   };

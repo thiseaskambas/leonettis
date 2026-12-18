@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
-import type { LocalizedListing } from '@/app/lib/definitions/listing.types';
+import type { LocalizedPublicListing } from '@/app/lib/definitions/public-listing';
 import { getLocaleLanguageTag, locales } from '@/i18n/routing';
 
 import {
@@ -26,10 +26,9 @@ afterEach(() => {
 });
 
 function createListing(
-  overrides: Partial<LocalizedListing> = {}
-): LocalizedListing {
+  overrides: Partial<LocalizedPublicListing> = {}
+): LocalizedPublicListing {
   return {
-    id: 'listing-1',
     slug: 'villa-paros',
     title: 'Villa in Paros',
     description: 'A calm villa near the water.',
@@ -37,16 +36,11 @@ function createListing(
       city: 'Paros',
       region: 'Cyclades',
       state: 'South Aegean',
-      zipCode: '84400',
-      country: 'Greece',
     },
     listingType: 'buy',
     category: ['residential'],
     propertyType: 'house',
     images: [],
-    publishedAt: '2026-01-01T00:00:00.000Z',
-    updatedAt: '2026-01-01T00:00:00.000Z',
-    tags: [],
     ...overrides,
   };
 }

@@ -7,10 +7,8 @@ import type { Swiper as SwiperType } from 'swiper';
 import { Keyboard, Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
-import {
-  ListingStatus,
-  LocalizedListing,
-} from '@/app/lib/definitions/listing.types';
+import type { ListingStatus } from '@/app/lib/definitions/listing.types';
+import type { LocalizedPublicListing } from '@/app/lib/definitions/public-listing';
 import { formatPublicAddress } from '@/app/lib/helpers/listing-address-helpers';
 import { isAntiparochiOption } from '@/app/lib/helpers/listing-antiparochi-helpers';
 import { Link } from '@/i18n/navigation';
@@ -61,7 +59,7 @@ const ListingImage = ({
 export default function ListingCard({
   listing,
 }: {
-  listing: LocalizedListing;
+  listing: LocalizedPublicListing;
 }) {
   const {
     title,

@@ -8,7 +8,8 @@ vi.mock('../db/mongodb', () => ({
   })),
 }));
 
-import { getListingBySlug } from './listing-helpers';
+import { publicListingProjection } from '../definitions/public-listing';
+import { getListingBySlug, getLocalizedListing } from './listing-helpers';
 
 describe('getListingBySlug', () => {
   beforeEach(() => {
@@ -26,7 +27,45 @@ describe('getListingBySlug', () => {
         slug: 'paused-villa',
         status: { $exists: true, $nin: [null, 'paused'] },
       },
-      { projection: { _id: 0 } }
+      { projection: publicListingProjection }
     );
   });
+});
+
+it('projects only the three public address fields', () => {
+  const addressFields = Object.keys(publicListingProjection).filter((key) =>
+    key.startsWith('address')
+  );
+  expect(addressFields.sort()).toEqual([
+    'address.city',
+    'address.region',
+    'address.state',
+  ]);
+});
+
+it('rebuilds the public address when localizing a listing with extra fields', () => {
+  const area = { city: 'Marpissa', region: 'Paros', state: 'South Aegean' };
+  const address = {
+    ...area,
+    streetName: 'Private Street',
+    streetNumber: '17B',
+    country: 'Greece',
+    zipCode: '84400',
+    coordinates: { lat: 37.1, lng: 25.2 },
+    privateNote: 'Do not publish',
+  };
+  const localized = getLocalizedListing(
+    {
+      address,
+      title: { en: 'House', fr: 'Maison', de: 'Haus', it: 'Casa', gr: 'Σπίτι' },
+      slug: 'house',
+      listingType: 'buy',
+      category: ['residential'],
+      propertyType: 'house',
+    },
+    'fr'
+  );
+  expect(localized.title).toBe('Maison');
+  expect(localized.address).toStrictEqual(area);
+  expect(address.streetNumber).toBe('17B');
 });

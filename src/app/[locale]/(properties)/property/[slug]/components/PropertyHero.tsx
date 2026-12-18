@@ -7,10 +7,10 @@ import { Navigation, Pagination } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 
 import type {
-  Address,
   ListingImage,
   ListingStatus,
   ListingVideo,
+  PublicAddress,
 } from '@/app/lib/definitions/listing.types';
 import { formatPublicAddress } from '@/app/lib/helpers/listing-address-helpers';
 import { getMediaUrl } from '@/app/lib/helpers/media-helpers';
@@ -23,7 +23,7 @@ interface PropertyHeroProps {
   images?: ListingImage[];
   videos?: ListingVideo[];
   title: string;
-  address: Address;
+  address: PublicAddress;
   status?: ListingStatus;
 }
 

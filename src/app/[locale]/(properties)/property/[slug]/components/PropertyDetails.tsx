@@ -1,6 +1,6 @@
 import { Bath, Bed, MapPin, Maximize, Phone } from 'lucide-react';
 
-import { LocalizedListing } from '@/app/lib/definitions/listing.types';
+import type { LocalizedPublicListing } from '@/app/lib/definitions/public-listing';
 import { formatPublicAddress } from '@/app/lib/helpers/listing-address-helpers';
 import { isAntiparochiOption } from '@/app/lib/helpers/listing-antiparochi-helpers';
 import { normalizePropertyTypes } from '@/app/lib/helpers/listing-property-type-helpers';
@@ -35,7 +35,7 @@ interface PropertyDetailsTranslations {
 }
 
 interface PropertyDetailsProps {
-  listing: LocalizedListing;
+  listing: LocalizedPublicListing;
   translations: PropertyDetailsTranslations;
   filterTranslations: {
     propertyType: Record<string, string>;

@@ -25,9 +25,6 @@ describe('listing-address-helpers', () => {
         city: 'Marpissa',
         region: 'Paros',
         state: 'South Aegean',
-        zipCode: '',
-        country: '',
-        coordinates: { lat: 0, lng: 0 },
       })
     ).toBe('Marpissa, Paros, South Aegean');
   });
@@ -36,9 +33,6 @@ describe('listing-address-helpers', () => {
     expect(
       formatPublicAddress({
         city: 'Marpissa',
-        zipCode: '',
-        country: '',
-        coordinates: { lat: 0, lng: 0 },
       })
     ).toBe('Marpissa');
   });

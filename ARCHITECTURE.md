@@ -197,7 +197,7 @@ searchListings(params)               [listings-service.ts]
          │
          ▼
 MongoDB  listings collection
-  .find(query).skip(skip).limit(limit).toArray()
+  .find(query, { projection: publicListingProjection }).skip(skip).limit(limit).toArray()
          │
          ▼
 getLocalizedListing(listing, locale) [listing-helpers.ts]
@@ -285,9 +285,9 @@ Defined in [src/app/lib/definitions/listing.types.ts](src/app/lib/definitions/li
 
 For admin-managed array fields (`features`, `amenities`, `view`, `suitableFor`), listings may also store custom free-text values in addition to these canonical options.
 
-**Address display:** Admin listings can store street number, street name, city, region, state/province, zip code, country, and coordinates. `coordinates` (`lat`/`lng`) are optional in the API and types; missing values default to `0` on save. Public listing cards and property detail pages use the structured display format `city, region, state`, omitting missing values. For Greece/Paros data, `region` represents the island/local area such as `Paros`, while `state` represents the administrative region/province such as `South Aegean`.
+**Address privacy.** Admins can read and edit the full `Address`, including street name, number, postcode, country and coordinates. Missing coordinates default to `0` on save. Public search and slug queries use the same [MongoDB inclusion projection](src/app/lib/definitions/public-listing.ts). Only `address.city`, `address.region` and `address.state` can reach public pages. Keep this selection on the server because Next.js serializes client props even when a component displays only part of an object.
 
-**`LocalizedListing`** extends `Listing` but with `title: string` and `description?: string` instead of `Record<Locale, string>`. Use this type whenever a component receives a listing that's already been localized.
+**Public listings.** `PublicListing` contains the projected fields and a `PublicAddress`. `LocalizedPublicListing` resolves title and description to strings. Cards, details and metadata format the area as `city, region, state`, skipping missing values. For Paros listings, `region` is the island and `state` is the administrative region, such as South Aegean. Keep exact locations out of manually authored public text and media too.
 
 **`ListingImage`:** `{ url: string; name: string; key?: string; description?: string }`.
 
@@ -299,11 +299,11 @@ The `key` is the S3 object key for media uploaded through admin and is used for 
 
 **`searchListings(params: ListingSearchParams)`** — [src/app/lib/services/listings-service.ts](src/app/lib/services/listings-service.ts)
 
-Builds a MongoDB filter from typed search params and returns a `PaginatedListings` object:
+Public search returns `PaginatedListings<PublicListing>`. Admin search returns `PaginatedListings<Listing>`.
 
 ```typescript
-interface PaginatedListings {
-  listings: Listing[];
+interface PaginatedListings<T> {
+  listings: T[];
   total: number; // total matching documents
   page: number;
   limit: number;
@@ -315,11 +315,11 @@ Defaults: page 1, limit 20. The `_id` field is projected out of all results.
 
 **`getListingBySlug(slug)`** / **`getListingById(id)`** — [src/app/lib/helpers/listing-helpers.ts](src/app/lib/helpers/listing-helpers.ts)
 
-Direct DB lookups. Return `null` if not found.
+The slug lookup returns a projected public listing. The ID lookup returns the full record for internal use. Both return `null` if no listing matches.
 
 **`getLocalizedListing(listing, locale)`** — [src/app/lib/helpers/listing-helpers.ts](src/app/lib/helpers/listing-helpers.ts)
 
-Synchronous. Spreads the `Listing` and resolves `title` and `description` to plain strings for the given locale, falling back to English.
+Rebuilds the public address from its three allowed fields and resolves `title` and `description` for the given locale, falling back to English.
 
 ---
 
@@ -592,7 +592,12 @@ Run tests:
 ```bash
 npx vitest run          # single run
 npx vitest              # watch mode
+npm run test:privacy    # production response and admin round-trip checks
 ```
+
+The [privacy test](scripts/test-listing-privacy.mjs) starts a temporary local MongoDB instance, seeds fictional buy and rent listings and runs a separate production build under `build/`. The first run downloads a MongoDB binary. The build also needs access to Google Fonts. The test scans HTML, embedded client props and React Server Component responses in every locale. It checks anonymous access restrictions and verifies that a signed-in admin can read and update the full address. The test removes its database and build on exit.
+
+When releasing a change to public address selection, deploy a fresh build and purge any cached localized property HTML and React Server Component responses. Verify a search and a property detail response after deployment.
 
 ---
 

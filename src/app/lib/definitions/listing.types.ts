@@ -169,10 +169,4 @@ export interface Listing {
   antiparochi?: AntiparochiOption | null;
 }
 
-export interface LocalizedListing extends Omit<
-  Listing,
-  'title' | 'description'
-> {
-  title: string;
-  description?: string;
-}
+export type PublicAddress = Pick<Address, 'city' | 'region' | 'state'>;

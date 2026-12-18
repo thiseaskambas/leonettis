@@ -1,4 +1,7 @@
-import type { Address } from '@/app/lib/definitions/listing.types';
+import type {
+  Address,
+  PublicAddress,
+} from '@/app/lib/definitions/listing.types';
 
 export function resolveAddressCoordinates(
   coordinates?: Address['coordinates']
@@ -9,7 +12,7 @@ export function resolveAddressCoordinates(
   };
 }
 
-export function formatPublicAddress(address: Address): string {
+export function formatPublicAddress(address: PublicAddress): string {
   return [address.city, address.region, address.state]
     .map((part) => part?.trim())
     .filter(Boolean)

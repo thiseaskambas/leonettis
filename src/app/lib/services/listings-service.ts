@@ -5,6 +5,10 @@ import {
   ListingStatus,
   PropertyType,
 } from '../definitions/listing.types';
+import {
+  type PublicListing,
+  publicListingProjection,
+} from '../definitions/public-listing';
 import { getAntiparochiQueryValues } from '../helpers/listing-antiparochi-helpers';
 import { ListingSearchParams } from '../helpers/listing-search-params';
 import { buildPublicListingStatusQuery } from '../helpers/listing-status-helpers';
@@ -25,8 +29,8 @@ export interface AdminListingsParams {
 
 const ADMIN_PAGE_SIZE = 50;
 
-export interface PaginatedListings {
-  listings: Listing[];
+export interface PaginatedListings<T> {
+  listings: T[];
   total: number;
   page: number;
   limit: number;
@@ -58,7 +62,7 @@ function buildPropertyTypesQuery(propertyTypes: PropertyType[]) {
 
 export async function searchListings(
   params: ListingSearchParams
-): Promise<PaginatedListings> {
+): Promise<PaginatedListings<PublicListing>> {
   const page = params.page ?? DEFAULT_PAGE;
   const limit = params.limit ?? DEFAULT_LIMIT;
   const query: Record<string, unknown> = {
@@ -97,17 +101,17 @@ export async function searchListings(
   const skip = (page - 1) * limit;
 
   const listings = await collection
-    .find(query, { projection: { _id: 0 } })
+    .find<PublicListing>(query, { projection: publicListingProjection })
     .skip(skip)
     .limit(limit)
     .toArray();
 
-  return { listings: listings as Listing[], total, page, limit, totalPages };
+  return { listings, total, page, limit, totalPages };
 }
 
 export async function getAdminListings(
   params: AdminListingsParams
-): Promise<PaginatedListings> {
+): Promise<PaginatedListings<Listing>> {
   const page = params.page ?? DEFAULT_PAGE;
   const limit = ADMIN_PAGE_SIZE;
   const query: Record<string, unknown> = {};

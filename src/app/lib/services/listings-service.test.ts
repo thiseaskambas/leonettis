@@ -25,6 +25,7 @@ vi.mock('../db/mongodb', () => ({
   })),
 }));
 
+import { publicListingProjection } from '../definitions/public-listing';
 import {
   getAdminListings,
   getAllPublishedSlugs,
@@ -64,6 +65,9 @@ describe('searchListings', () => {
       price: { $gte: 100, $lte: 200 },
     });
     expect(cursor.skip).toHaveBeenCalledWith(1);
+    expect(find).toHaveBeenCalledWith(expect.anything(), {
+      projection: publicListingProjection,
+    });
     expect(cursor.limit).toHaveBeenCalledWith(1);
     expect(result.total).toBe(3);
     expect(result.totalPages).toBe(3);

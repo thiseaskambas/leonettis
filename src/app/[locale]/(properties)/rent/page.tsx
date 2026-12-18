@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { getLocale, getTranslations, setRequestLocale } from 'next-intl/server';
 
-import { LocalizedListing } from '@/app/lib/definitions/listing.types';
+import type { LocalizedPublicListing } from '@/app/lib/definitions/public-listing';
 import { getLocalizedListing } from '@/app/lib/helpers/listing-helpers';
 import { parseSearchParams } from '@/app/lib/helpers/listing-search-params';
 import { buildSharedMetadata } from '@/app/lib/helpers/metadata-helpers';
@@ -51,7 +51,7 @@ export default async function Rent({ searchParams }: RentPageProps) {
   const params = parseSearchParams({ ...raw, listingType: 'rent' });
   const { listings: rawListings } = await searchListings(params);
 
-  const listings: LocalizedListing[] = rawListings.map((listing) =>
+  const listings: LocalizedPublicListing[] = rawListings.map((listing) =>
     getLocalizedListing(listing, locale as Locale)
   );
 
